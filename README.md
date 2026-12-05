@@ -1,7 +1,7 @@
 # Quentra
 
 [![Quentra CI](https://github.com/qntsoftware/Quentra/actions/workflows/ci.yml/badge.svg)](https://github.com/qntsoftware/Quentra/actions/workflows/ci.yml)
-[![Release](https://img.shields.io/github/v/release/qntsoftware/Quentra?color=00b894&label=release)](https://github.com/qntsoftware/Quentra/releases/tag/v1.0.0)
+[![Release](https://img.shields.io/github/v/release/qntsoftware/Quentra?include_prereleases&color=00b894&label=release)](https://github.com/qntsoftware/Quentra/releases/tag/v1.0.0)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 ![C11](https://img.shields.io/badge/C-11-00599C?style=flat&logo=c&logoColor=white)
