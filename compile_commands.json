@@ -1,0 +1,77 @@
+[
+  {
+    "directory": "c:/Users/efdee/OneDrive/Desktop/Quentra",
+    "file": "c:/Users/efdee/OneDrive/Desktop/Quentra/src/c/quentra_envelope.c",
+    "arguments": ["clang", "--target=x86_64-pc-windows-msvc", "-std=c11", "-Wall", "-Wextra", "-Ic:/Users/efdee/OneDrive/Desktop/Quentra/include", "-c", "c:/Users/efdee/OneDrive/Desktop/Quentra/src/c/quentra_envelope.c"]
+  },
+  {
+    "directory": "c:/Users/efdee/OneDrive/Desktop/Quentra",
+    "file": "c:/Users/efdee/OneDrive/Desktop/Quentra/src/c/quentra_lane_weave_ref.c",
+    "arguments": ["clang", "--target=x86_64-pc-windows-msvc", "-std=c11", "-Wall", "-Wextra", "-Ic:/Users/efdee/OneDrive/Desktop/Quentra/include", "-c", "c:/Users/efdee/OneDrive/Desktop/Quentra/src/c/quentra_lane_weave_ref.c"]
+  },
+  {
+    "directory": "c:/Users/efdee/OneDrive/Desktop/Quentra",
+    "file": "c:/Users/efdee/OneDrive/Desktop/Quentra/src/c/quentra_tag_chain.c",
+    "arguments": ["clang", "--target=x86_64-pc-windows-msvc", "-std=c11", "-Wall", "-Wextra", "-Ic:/Users/efdee/OneDrive/Desktop/Quentra/include", "-c", "c:/Users/efdee/OneDrive/Desktop/Quentra/src/c/quentra_tag_chain.c"]
+  },
+  {
+    "directory": "c:/Users/efdee/OneDrive/Desktop/Quentra",
+    "file": "c:/Users/efdee/OneDrive/Desktop/Quentra/src/c/quentra_keygen.c",
+    "arguments": ["clang", "--target=x86_64-pc-windows-msvc", "-std=c11", "-Wall", "-Wextra", "-Ic:/Users/efdee/OneDrive/Desktop/Quentra/include", "-c", "c:/Users/efdee/OneDrive/Desktop/Quentra/src/c/quentra_keygen.c"]
+  },
+  {
+    "directory": "c:/Users/efdee/OneDrive/Desktop/Quentra",
+    "file": "c:/Users/efdee/OneDrive/Desktop/Quentra/src/c/quentra_orbital_key.c",
+    "arguments": ["clang", "--target=x86_64-pc-windows-msvc", "-std=c11", "-Wall", "-Wextra", "-Ic:/Users/efdee/OneDrive/Desktop/Quentra/include", "-c", "c:/Users/efdee/OneDrive/Desktop/Quentra/src/c/quentra_orbital_key.c"]
+  },
+  {
+    "directory": "c:/Users/efdee/OneDrive/Desktop/Quentra",
+    "file": "c:/Users/efdee/OneDrive/Desktop/Quentra/src/c/quentra_vault_profiles.c",
+    "arguments": ["clang", "--target=x86_64-pc-windows-msvc", "-std=c11", "-Wall", "-Wextra", "-Ic:/Users/efdee/OneDrive/Desktop/Quentra/include", "-c", "c:/Users/efdee/OneDrive/Desktop/Quentra/src/c/quentra_vault_profiles.c"]
+  },
+  {
+    "directory": "c:/Users/efdee/OneDrive/Desktop/Quentra",
+    "file": "c:/Users/efdee/OneDrive/Desktop/Quentra/src/c/quentra_audit_helpers.c",
+    "arguments": ["clang", "--target=x86_64-pc-windows-msvc", "-std=c11", "-Wall", "-Wextra", "-Ic:/Users/efdee/OneDrive/Desktop/Quentra/include", "-c", "c:/Users/efdee/OneDrive/Desktop/Quentra/src/c/quentra_audit_helpers.c"]
+  },
+  {
+    "directory": "c:/Users/efdee/OneDrive/Desktop/Quentra",
+    "file": "c:/Users/efdee/OneDrive/Desktop/Quentra/src/asm/quentra_core_ref.c",
+    "arguments": ["clang", "--target=x86_64-pc-windows-msvc", "-std=c11", "-Wall", "-Wextra", "-Ic:/Users/efdee/OneDrive/Desktop/Quentra/include", "-c", "c:/Users/efdee/OneDrive/Desktop/Quentra/src/asm/quentra_core_ref.c"]
+  },
+  {
+    "directory": "c:/Users/efdee/OneDrive/Desktop/Quentra",
+    "file": "c:/Users/efdee/OneDrive/Desktop/Quentra/src/wasm/quentra_wasm.c",
+    "arguments": ["clang", "--target=x86_64-pc-windows-msvc", "-std=c11", "-Wall", "-Wextra", "-Ic:/Users/efdee/OneDrive/Desktop/Quentra/include", "-c", "c:/Users/efdee/OneDrive/Desktop/Quentra/src/wasm/quentra_wasm.c"]
+  },
+  {
+    "directory": "c:/Users/efdee/OneDrive/Desktop/Quentra",
+    "file": "c:/Users/efdee/OneDrive/Desktop/Quentra/src/cpp/quentra_domain_binder.cpp",
+    "arguments": ["clang++", "--target=x86_64-pc-windows-msvc", "-std=c++20", "-Wall", "-Wextra", "-Ic:/Users/efdee/OneDrive/Desktop/Quentra/include", "-Ic:/Users/efdee/OneDrive/Desktop/Quentra/src/cpp", "-c", "c:/Users/efdee/OneDrive/Desktop/Quentra/src/cpp/quentra_domain_binder.cpp"]
+  },
+  {
+    "directory": "c:/Users/efdee/OneDrive/Desktop/Quentra",
+    "file": "c:/Users/efdee/OneDrive/Desktop/Quentra/src/cpp/quentra_defense_agent.cpp",
+    "arguments": ["clang++", "--target=x86_64-pc-windows-msvc", "-std=c++20", "-Wall", "-Wextra", "-Ic:/Users/efdee/OneDrive/Desktop/Quentra/include", "-Ic:/Users/efdee/OneDrive/Desktop/Quentra/src/cpp", "-c", "c:/Users/efdee/OneDrive/Desktop/Quentra/src/cpp/quentra_defense_agent.cpp"]
+  },
+  {
+    "directory": "c:/Users/efdee/OneDrive/Desktop/Quentra",
+    "file": "c:/Users/efdee/OneDrive/Desktop/Quentra/src/cpp/quentra_e2ee_session.cpp",
+    "arguments": ["clang++", "--target=x86_64-pc-windows-msvc", "-std=c++20", "-Wall", "-Wextra", "-Ic:/Users/efdee/OneDrive/Desktop/Quentra/include", "-Ic:/Users/efdee/OneDrive/Desktop/Quentra/src/cpp", "-c", "c:/Users/efdee/OneDrive/Desktop/Quentra/src/cpp/quentra_e2ee_session.cpp"]
+  },
+  {
+    "directory": "c:/Users/efdee/OneDrive/Desktop/Quentra",
+    "file": "c:/Users/efdee/OneDrive/Desktop/Quentra/src/cpp/quentra_unified_mesh.cpp",
+    "arguments": ["clang++", "--target=x86_64-pc-windows-msvc", "-std=c++20", "-Wall", "-Wextra", "-Ic:/Users/efdee/OneDrive/Desktop/Quentra/include", "-Ic:/Users/efdee/OneDrive/Desktop/Quentra/src/cpp", "-c", "c:/Users/efdee/OneDrive/Desktop/Quentra/src/cpp/quentra_unified_mesh.cpp"]
+  },
+  {
+    "directory": "c:/Users/efdee/OneDrive/Desktop/Quentra",
+    "file": "c:/Users/efdee/OneDrive/Desktop/Quentra/src/cpp/quentra_engine.cpp",
+    "arguments": ["clang++", "--target=x86_64-pc-windows-msvc", "-std=c++20", "-Wall", "-Wextra", "-Ic:/Users/efdee/OneDrive/Desktop/Quentra/include", "-Ic:/Users/efdee/OneDrive/Desktop/Quentra/src/cpp", "-c", "c:/Users/efdee/OneDrive/Desktop/Quentra/src/cpp/quentra_engine.cpp"]
+  },
+  {
+    "directory": "c:/Users/efdee/OneDrive/Desktop/Quentra",
+    "file": "c:/Users/efdee/OneDrive/Desktop/Quentra/tests/quentra_test_suite.cpp",
+    "arguments": ["clang++", "--target=x86_64-pc-windows-msvc", "-std=c++20", "-Wall", "-Wextra", "-Ic:/Users/efdee/OneDrive/Desktop/Quentra/include", "-Ic:/Users/efdee/OneDrive/Desktop/Quentra/src/cpp", "-c", "c:/Users/efdee/OneDrive/Desktop/Quentra/tests/quentra_test_suite.cpp"]
+  }
+]
