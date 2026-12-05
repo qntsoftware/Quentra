@@ -1,0 +1,29 @@
+name: Quentra CI
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  build-and-test-linux:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build and Run Linux Suite
+        run: bash scripts/build_linux.sh
+
+  build-and-test-windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Setup MSVC
+        uses: ilammy/msvc-dev-cmd@v1
+      - name: Build and Run MSVC Suite
+        run: |
+          mkdir build
+          cl /nologo /O2 /W4 /Iinclude /std:c11 /Fo:build\ /c src\c\quentra_envelope.c src\c\quentra_lane_weave_ref.c src\c\quentra_tag_chain.c src\c\quentra_keygen.c src\c\quentra_orbital_key.c src\c\quentra_vault_profiles.c src\c\quentra_audit_helpers.c src\asm\quentra_core_ref.c src\wasm\quentra_wasm.c
+          cl /nologo /O2 /W4 /EHsc /Iinclude /std:c++20 /Fo:build\ /c src\cpp\quentra_domain_binder.cpp src\cpp\quentra_defense_agent.cpp src\cpp\quentra_e2ee_session.cpp src\cpp\quentra_unified_mesh.cpp src\cpp\quentra_engine.cpp tests\quentra_test_suite.cpp
+          link /nologo /OUT:build\quentra_test.exe build\*.obj
+          .\build\quentra_test.exe
