@@ -8,7 +8,7 @@
 
 Quentra avoids a single monolithic implementation by enforcing clean responsibilities behind a stable `extern "C"` ABI boundary (`include/quentra_abi.h`):
 
-- **Zero Direct `XOR` (`^` / `xor`) Rule:** Every bitwise $\text{GF}(2)$ addition across C, C++, Assembly, TypeScript, and tests is realized without `^` or `xor` via the borrow-free algebraic identity $\text{gf2\_add}(a, b) = (a \mid b) - (a \mathbin{\&} b)$, paired with modular byte stream operations over $\mathbb{Z}/256\mathbb{Z}$.
+- **Zero Direct `XOR` (`^` / `xor`) Rule:** Every bitwise $\mathrm{GF}(2)$ addition across C, C++, Assembly, TypeScript, and tests is realized without `^` or `xor` via the borrow-free algebraic identity $\mathrm{gf2\_add}(a, b) = (a \mid b) - (a \mathbin{\&} b)$, paired with modular byte stream operations over $\mathbb{Z}/256\mathbb{Z}$.
 - **Zero-Comment Source Code:** All source and header files contain `0` comments so no inline hints leak internal transformation intent; documentation lives strictly in `README.md`.
 - **Verify-Before-Decrypt:** Integrity authentication (`quentra_tag_chain_verify` + `quentra_ct_memcmp`) always executes before a single byte of plaintext is written to the caller's output buffer.
 - **Multi-Domain & Multi-OS Support:** Universal profiles for Desktop (`Windows`, `Linux`, `macOS`), Server, Mobile (`Android`), Browser/Edge (`WebAssembly`), Password Vaults, App State, and bidirectional End-to-End Encrypted (`E2EE`) sessions.
@@ -85,54 +85,112 @@ Endpoint A (local=A, peer=B)            Endpoint B (local=B, peer=A)
 
 ## 3. Mathematical Formulas & Calculation Steps
 
-### 3.1. Carry-Free $\text{GF}(2)$ Addition & Byte Stream
-For any $a, b \in \{0, 1\}^{64}$, since $(a_i \lor b_i) \ge (a_i \land b_i)$ at every bit position $i$, subtraction propagates zero borrows:
-$$\text{gf2\_add}(a, b) = (a \mid b) - (a \mathbin{\&} b)$$
-Bytewise encryption and decryption operate over $\mathbb{Z}/256\mathbb{Z}$:
-$$c_i = (p_i + k_i) \bmod 256, \qquad p_i = (c_i - k_i) \bmod 256$$
+### 3.1. Carry-Free $\mathrm{GF}(2)$ Addition & Byte Stream
+For any $a, b \in \lbrace 0, 1 \rbrace^{64}$, since $(a_i \lor b_i) \ge (a_i \land b_i)$ at every bit position $i$, subtraction propagates zero borrows:
 
-### 3.2. $\text{GF}(2^{64})$ Field Arithmetic (`0x1B`)
-Using the irreducible polynomial $P(x) = x^{64} + x^4 + x^3 + x + 1$ (reduction constant $\text{0x1B}$):
-$$\text{gf2\_xtime}(a) = \text{gf2\_add}\big(a \ll 1,\; (0 - (a \gg 63)) \mathbin{\&} \text{0x1B}\big)$$
-$$\text{gf2\_poly\_mix}(a) = \text{gf2\_add}\big(\text{gf2\_add}(a, \text{gf2\_xtime}(a)),\; \text{gf2\_xtime}^4(a)\big) \equiv a \cdot (x^4 + x + 1) \pmod{P(x)}$$
+$$
+\mathrm{gf2\_add}(a, b) = (a \mid b) - (a \mathbin{\&} b)
+$$
+
+Bytewise encryption and decryption operate over $\mathbb{Z}/256\mathbb{Z}$:
+
+$$
+c_i = (p_i + k_i) \bmod 256, \qquad p_i = (c_i - k_i) \bmod 256
+$$
+
+### 3.2. $\mathrm{GF}(2^{64})$ Field Arithmetic (`0x1B`)
+Using the irreducible polynomial $P(x) = x^{64} + x^4 + x^3 + x + 1$ (reduction constant $\mathrm{0x1B}$):
+
+$$
+\mathrm{gf2\_xtime}(a) = \mathrm{gf2\_add}\big(a \ll 1,\; (0 - (a \gg 63)) \mathbin{\&} \mathrm{0x1B}\big)
+$$
+
+$$
+\mathrm{gf2\_poly\_mix}(a) = \mathrm{gf2\_add}\big(\mathrm{gf2\_add}(a, \mathrm{gf2\_xtime}(a)),\; \mathrm{gf2\_xtime}^4(a)\big) \equiv a \cdot (x^4 + x + 1) \pmod{P(x)}
+$$
 
 ### 3.3. Dual-Ring Q-CRF Permutation & Constants
 - **Irrational Fractional Constants:**
-  - Silver Ratio ($\delta_S - 2 = \sqrt{2}-1$): $L_{-1} = \text{0x6A09E667F3BCC908}$, odd multiplier $\text{0x6A09E667F3BCC909}$
-  - Golden Ratio ($\phi - 1$): $L_0 = \text{0x9E3779B97F4A7C15}$
-  - $\sqrt{3} - 1$: $C_{\sqrt{3}} = \text{0xBB67AE8584CAA73B}$ (odd), $\pi - 3$: $C_\pi = \text{0x243F6A8885A308D3}$, $e - 2$: $C_e = \text{0xB7E151628AED2A6B}$
+  - Silver Ratio ($\delta_S - 2 = \sqrt{2}-1$): $L_{-1} = \mathrm{0x6A09E667F3BCC908}$, odd multiplier $\mathrm{0x6A09E667F3BCC909}$
+  - Golden Ratio ($\phi - 1$): $L_0 = \mathrm{0x9E3779B97F4A7C15}$
+  - $\sqrt{3} - 1$: $C_{\sqrt{3}} = \mathrm{0xBB67AE8584CAA73B}$ (odd), $\pi - 3$: $C_\pi = \mathrm{0x243F6A8885A308D3}$, $e - 2$: $C_e = \mathrm{0xB7E151628AED2A6B}$
 - **Lucas-Like Round Recurrence:**
-  $$L_r = (L_{r-1} + L_{r-2} + C_\pi) \cdot C_{\sqrt{3}} \pmod{2^{64}}$$
+
+$$
+L_r = (L_{r-1} + L_{r-2} + C_\pi) \cdot C_{\sqrt{3}} \pmod{2^{64}}
+$$
+
 - **Bijective Odd Multiplication & Cubic Cross-Word Step (`qcrf_step`):**
-  $$m = d \cdot ((s \ll 1) \mid 1) \pmod{2^{64}}, \qquad v_f = \text{gf2\_poly\_mix}\big(\text{gf2\_add}(d,\; \text{gf2\_add}(m, \text{rotr64}(m, 32)))\big)$$
-  $$\text{cubic}(s, c_1, c_2) = (s \mathbin{\&} c_1 \mathbin{\&} c_2) + (\neg s \mathbin{\&} c_1) \pmod{2^{64}}$$
-  $$v_m = \text{gf2\_add}\big(v_f,\; \text{rotr64}(\text{cubic}, 19)\big), \qquad d' = \text{gf2\_add}\Big(v_m,\; \text{gf2\_add}\big(s \mathbin{\&} M_r,\; \text{rotr64}(v_m \mathbin{\&} \neg M_r,\; \sigma_r)\big)\Big) + L_r$$
-  where $\sigma_r = (L_r \gg 58) \mid 1 \in \{1..63\}$ and $M_r = \text{gf2\_add}(L_r, K_3)$.
+
+$$
+m = d \cdot ((s \ll 1) \mid 1) \pmod{2^{64}}, \qquad v_f = \mathrm{gf2\_poly\_mix}\big(\mathrm{gf2\_add}(d,\; \mathrm{gf2\_add}(m, \mathrm{rotr64}(m, 32)))\big)
+$$
+
+$$
+\mathrm{cubic}(s, c_1, c_2) = (s \mathbin{\&} c_1 \mathbin{\&} c_2) + (\neg s \mathbin{\&} c_1) \pmod{2^{64}}
+$$
+
+$$
+v_m = \mathrm{gf2\_add}\big(v_f,\; \mathrm{rotr64}(\mathrm{cubic}, 19)\big), \qquad d' = \mathrm{gf2\_add}\Big(v_m,\; \mathrm{gf2\_add}\big(s \mathbin{\&} M_r,\; \mathrm{rotr64}(v_m \mathbin{\&} \neg M_r,\; \sigma_r)\big)\Big) + L_r
+$$
+
+  where $\sigma_r = (L_r \gg 58) \mid 1 \in \lbrace 1..63 \rbrace$ and $M_r = \mathrm{gf2\_add}(L_r, K_3)$.
 
 ### 3.4. Diffusion (`quentra_asm_diffuse_mix`) & Cross-Lane Weave
-`quentra_asm_diffuse_mix` initializes each lane $i \in \{0..7\}$ with prime rotations $p = (13, 19, 29, 31, 37, 41, 47, 53)$:
-$$s_i = \text{gf2\_add}\Big((d_i + C_\phi) \cdot ((s_{\text{src},i} \ll 1) \mid 1),\; \text{rotr64}(s_{\text{src},(i+3)\bmod 8},\; p_i)\Big)$$
+`quentra_asm_diffuse_mix` initializes each lane $i \in \lbrace 0..7 \rbrace$ with prime rotations $p = (13, 19, 29, 31, 37, 41, 47, 53)$:
+
+$$
+s_i = \mathrm{gf2\_add}\Big((d_i + C_\phi) \cdot ((s_{\mathrm{src},i} \ll 1) \mid 1),\; \mathrm{rotr64}(s_{\mathrm{src},(i+3)\bmod 8},\; p_i)\Big)
+$$
+
 followed by two full `ARX_G` column/diagonal waves wrapping `gf2_poly_mix` on all 8 lanes. `quentra_lane_weave_round` mixes lane pairs with prime angles `(11, 19, 29, 31, 7, 17, 41, 53)`, and `quentra_lane_unweave_fold` folds peer lanes using `(17, 23, 29, 31, 37, 41, 43, 47)`.
 
 ### 3.5. Orbital Transient Key (`1000 ms` TTL) & E2EE Direction Derivation
 From the 512-bit orbital state $S[0..7]$ derived over `(platform_tag, os_class, target, domain_id, window_step, salt, nonce, base_key)`:
-$$P = 4 + (S_0 \bmod 5) \in \{4..8\}, \qquad L_{\text{repr}} = 48 + (S_1 \bmod 49) \in \{48..96\}$$
-$$O_i = \text{gf2\_poly\_mix}\big(S_i + (i+1) C_\phi\big), \qquad \Phi_i = \text{gf2\_add}\Big(\text{rotr64}(O_i, (11i+7)\bmod 64) \cdot ((T_{\text{plat}} \ll 1) \mid 1),\; S_{(i+3)\bmod 8}\Big)$$
-$$K_{\text{transient}}[j] = \text{gf2\_add\_u8}\big(K_{\text{base}}[j],\; \text{ram\_mask}[j]\big), \qquad t_{\text{exp}} = t_{\text{created}} + \text{ttl\_ms}\; (1000\text{ ms default})$$
+
+$$
+P = 4 + (S_0 \bmod 5) \in \lbrace 4..8 \rbrace, \qquad L_{\mathrm{repr}} = 48 + (S_1 \bmod 49) \in \lbrace 48..96 \rbrace
+$$
+
+$$
+O_i = \mathrm{gf2\_poly\_mix}\big(S_i + (i+1) C_\phi\big), \qquad \Phi_i = \mathrm{gf2\_add}\Big(\mathrm{rotr64}(O_i, (11i+7)\bmod 64) \cdot ((T_{\mathrm{plat}} \ll 1) \mid 1),\; S_{(i+3)\bmod 8}\Big)
+$$
+
+$$
+K_{\mathrm{transient}}[j] = \mathrm{gf2\_add\_u8}\big(K_{\mathrm{base}}[j],\; \mathrm{ram\_mask}[j]\big), \qquad t_{\mathrm{exp}} = t_{\mathrm{created}} + \mathrm{ttl\_ms}\; (1000\mathrm{ ms default})
+$$
+
 If `now_ms < created_ms` or `now_ms > expires_ms`, `quentra_orbital_resolve` immediately wipes `quentra_orbital_key_t` with `quentra_secure_zero` and returns `QUENTRA_ERR_ORBITAL_EXPIRED`.
 
 For E2EE sessions between endpoints $A$ and $B$:
-$$K_{A \to B} = \text{KDF}\big(S_{\text{shared}}, \text{salt}, \text{"QTR-E2EE-DIR"} \parallel \text{sid} \parallel A \parallel B\big)$$
-$$K_{B \to A} = \text{KDF}\big(S_{\text{shared}}, \text{salt}, \text{"QTR-E2EE-DIR"} \parallel \text{sid} \parallel B \parallel A\big)$$
+
+$$
+K_{A \to B} = \mathrm{KDF}\big(S_{\mathrm{shared}}, \mathrm{salt}, \mathrm{"QTR\text{-}E2EE\text{-}DIR"} \parallel \mathrm{sid} \parallel A \parallel B\big)
+$$
+
+$$
+K_{B \to A} = \mathrm{KDF}\big(S_{\mathrm{shared}}, \mathrm{salt}, \mathrm{"QTR\text{-}E2EE\text{-}DIR"} \parallel \mathrm{sid} \parallel B \parallel A\big)
+$$
 
 ### 3.6. 2026 Wide-Width Unified Coupled Defense-Cipher Mesh (`quentra_unified_mesh`)
-Instead of a single monolithic 1 GB block (which causes L1/L2/L3 cache thrashing, unbounded latency, and late integrity verification), Quentra's 2026 wide-mesh uses a **1024-bit (`16 x uint64_t`) coupled state** $M_{\text{dir}}[0..15]$ paired with **512-bit (`64 byte`) extended directional key material** $K_{\text{wide}}[0..63]$ and **`64 KB`–`1 MB` bounded streaming windows** (`QUENTRA_WIDE_CHUNK_64K` .. `QUENTRA_WIDE_CHUNK_1M`) for 1 GB+ data streams.
+Instead of a single monolithic 1 GB block (which causes L1/L2/L3 cache thrashing, unbounded latency, and late integrity verification), Quentra's 2026 wide-mesh uses a **1024-bit (`16 x uint64_t`) coupled state** $M_{\mathrm{dir}}[0..15]$ paired with **512-bit (`64 byte`) extended directional key material** $K_{\mathrm{wide}}[0..63]$ and **`64 KB`–`1 MB` bounded streaming windows** (`QUENTRA_WIDE_CHUNK_64K` .. `QUENTRA_WIDE_CHUNK_1M`) for 1 GB+ data streams.
 
-The 1024-bit state splits into $L = M_{\text{dir}}[0..7]$ and $H = M_{\text{dir}}[8..15]$ and couples via dual-state cross-folding over the 512-bit core primitives:
-$$L' = \text{Permute}_{12}\Big(\text{Diffuse}\big(\text{Weave}(L, \text{seq}, t_{\text{msg}}),\; H\big),\; \text{rk}_{\text{lo}}\Big)$$
-$$H' = \text{Permute}_{12}\Big(\text{Diffuse}\big(\text{Unweave}(H, L'),\; \text{rk}_{\text{hi}}\big),\; \text{rk}_{\text{hi}}\Big)$$
-Before sealing or opening a P2P E2EE message or `64 KB`–`1 MB` stream chunk, the full 512-bit folded prefix $(M_{\text{dir}}[0..3] \parallel M_{\text{dir}}[8..11])$ is bound into the authenticated `AAD`:
-$$\text{AAD}_{\text{coupled}} = \big(M_{\text{dir}}[0..3] \parallel M_{\text{dir}}[8..11]\big) \parallel \text{AAD}_{\text{user}}$$
+The 1024-bit state splits into $L = M_{\mathrm{dir}}[0..7]$ and $H = M_{\mathrm{dir}}[8..15]$ and couples via dual-state cross-folding over the 512-bit core primitives:
+
+$$
+L' = \mathrm{Permute}_{12}\Big(\mathrm{Diffuse}\big(\mathrm{Weave}(L, \mathrm{seq}, t_{\mathrm{msg}}),\; H\big),\; \mathrm{rk}_{\mathrm{lo}}\Big)
+$$
+
+$$
+H' = \mathrm{Permute}_{12}\Big(\mathrm{Diffuse}\big(\mathrm{Unweave}(H, L'),\; \mathrm{rk}_{\mathrm{hi}}\big),\; \mathrm{rk}_{\mathrm{hi}}\Big)
+$$
+
+Before sealing or opening a P2P E2EE message or `64 KB`–`1 MB` stream chunk, the full 512-bit folded prefix $(M_{\mathrm{dir}}[0..3] \parallel M_{\mathrm{dir}}[8..11])$ is bound into the authenticated `AAD`:
+
+$$
+\mathrm{AAD}_{\mathrm{coupled}} = \big(M_{\mathrm{dir}}[0..3] \parallel M_{\mathrm{dir}}[8..11]\big) \parallel \mathrm{AAD}_{\mathrm{user}}
+$$
+
 Meanwhile, `run_local_orbital_guard` dynamically perturbs the local device orbital phase with `defense_phase = (lvl * SILVER_ODD) + score`. Upon reaching `defense_lock_threshold`, `wipe_and_lock()` zeroizes `wide_send_mesh_[16]`, `wide_recv_mesh_[16]`, `wide_send_key_[64]`, `wide_recv_key_[64]`, `orb_guard_seed_`, `salt_`, and destroys all `e2ee_` / `stream_` handles (`QUENTRA_ERR_DEFENSE_LOCKED`).
 
 ---
