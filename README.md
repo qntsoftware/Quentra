@@ -1,5 +1,17 @@
 # Quentra
 
+[![Quentra CI](https://github.com/qntsoftware/Quentra/actions/workflows/ci.yml/badge.svg)](https://github.com/qntsoftware/Quentra/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/qntsoftware/Quentra?color=00b894&label=release)](https://github.com/qntsoftware/Quentra/releases)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
+![C11](https://img.shields.io/badge/C-11-00599C?style=flat&logo=c&logoColor=white)
+![C++20](https://img.shields.io/badge/C%2B%2B-20-00599C?style=flat&logo=cplusplus&logoColor=white)
+![x86_64 Assembly](https://img.shields.io/badge/Assembly-x86__64-654FF0?style=flat&logo=assemblyscript&logoColor=white)
+![WebAssembly](https://img.shields.io/badge/WebAssembly-Wasm%20%2F%20TS-654FF0?style=flat&logo=webassembly&logoColor=white)
+![Cryptography](https://img.shields.io/badge/Domain-Cryptography%20%26%20E2EE-111111?style=flat&logo=letsencrypt&logoColor=00e5ff)
+![Zero-XOR](https://img.shields.io/badge/Direct%20XOR-0%20Ops-d63031?style=flat)
+![Tests](https://img.shields.io/badge/Tests-19%2F19%20PASS-2ecc71?style=flat)
+
 **Quentra** is a modular, multi-language cryptographic architecture designed for post-quantum security margins, high-diffusion algebraic mixing, strict memory hygiene, and cross-platform determinism across **C11**, **C++20**, **x86_64 Assembly**, and **WebAssembly (Wasm / TypeScript)**.
 
 ---
